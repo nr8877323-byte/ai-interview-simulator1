@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Resume</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <strong>{{ user_name }}</strong>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Upload Resume</h1>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-box">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" enctype="multipart/form-data" class="auth-form">
+        <label>Select PDF or DOCX Resume</label>
+        <input type="file" name="resume" accept=".pdf,.docx" required>
+        <button type="submit">Upload Resume</button>
+      </form>
+    </section>
+  </main>
+    <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page auth-page">
+    <section class="card auth-card">
+      <h1>Register</h1>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-box">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" class="auth-form">
+        <label>Name</label>
+        <input type="text" name="name" required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Register</button>
+      </form>
+      <p class="switch-text">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
+

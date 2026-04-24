@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <div class="brand">
+        <strong>InterviewAI</strong>
+        <small>Welcome, {{ user_name }}</small>
+      </div>
+      <nav class="nav-links">
+        <a href="{{ url_for('upload_resume') }}">Upload Resume</a>
+        <a href="{{ url_for('resume_analysis') }}">Analysis</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1 class="hero-title">AI Interview Preparation App</h1>
+      <p class="lead">
+        Upload your resume, analyze your skills, choose a role, and practice with an AI-style interviewer.
+      </p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-box">
+            {% for m in messages %}
+              <p>{{ m }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% if resume %}
+        <p><strong>Latest Resume:</strong> {{ resume['file_name'] }}</p>
+        <p><strong>Suggested Role:</strong> {{ resume['suggested_role'] }}</p>
+      {% else %}
+        <p>No resume uploaded yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="quick-card">
+        <h3>Resume Upload</h3>
+        <p>Add your PDF or DOCX resume for personalized interviews.</p>
+      </article>
+      <article class="quick-card">
+        <h3>Role Analysis</h3>
+        <p>Detect skills, projects, and suggested career role.</p>
+      </article>
+      <article class="quick-card">
+        <h3>AI Interview</h3>
+        <p>Practice with voice, follow-up questions, and smart feedback.</p>
+      </article>
+      <article class="quick-card">
+        <h3>Improvement Plan</h3>
+        <p>Track weak areas and get roadmap-based preparation tips.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <form method="post" action="{{ url_for('start_interview') }}" class="selector">
+        <label>Choose interview type</label>
+        <select name="interview_type">
+          <option value="mixed">Standard Mixed Interview</option>
+          <option value="hr">HR Interview</option>
+          <option value="technical">Technical Interview</option>
+          <option value="resume">Resume-Based Interview</option>
+        </select>
+
+        <label>Choose difficulty</label>
+        <select name="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label>Choose company mode</label>
+        <select name="company_mode">
+          <option value="general">General</option>
+          <option value="tcs">TCS</option>
+          <option value="infosys">Infosys</option>
+          <option value="startup">Startup</option>
+          <option value="product">Product Company</option>
+        </select>
+
+        <label>Choose interviewer style</label>
+        <select name="interviewer_style">
+          <option value="friendly">Friendly</option>
+          <option value="formal">Formal</option>
+          <option value="strict">Strict</option>
+        </select>
+
+        <button type="submit">Start Interview</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('upload_resume') }}">Upload</a>
+    <a href="{{ url_for('history') }}">History</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <strong>{{ user_name }}</strong>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Interview Results</h1>
+      <p><strong>Total Score:</strong> {{ total_score }} / {{ max_score }}</p>
+      <p><strong>Average Score:</strong> {{ average_score }} / 10</p>
+      <p><strong>Strongest Area:</strong> {{ strongest_area }}</p>
+      <p><strong>Weakest Area:</strong> {{ weakest_area }}</p>
+
+      <div class="speech-tools">
+        <button type="button" class="secondary-button" onclick="speakSummary()">AI Speak Summary</button>
+        <button type="button" class="secondary-button" onclick="speakRoadmap()">AI Speak Roadmap</button>
+        <button type="button" class="secondary-button" onclick="stopSpeaking()">Stop Voice</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Category Performance</h2>
+      {% for category, score in summary.items() %}
+        <div class="chart-row">
+          <div class="chart-label">{{ category }} - {{ score }}/10</div>
+          <div class="chart-bar">
+            <div class="chart-fill" style="width: {{ score * 10 }}%"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h2>Improvement Roadmap</h2>
+      <p><strong>Main Focus Area:</strong> <span id="weakestArea">{{ roadmap.weakest_area }}</span></p>
+
+      <h3>Topics To Practice</h3>
+      <ul id="focusTopics">
+        {% for topic in roadmap.focus_topics %}
+        <li>{{ topic }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Preparation Tips</h3>
+      <ul id="roadmapTips">
+        {% for tip in roadmap.tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="results-list">
+      {% for item in results %}
+      <article class="card answer-review">
+        <h3>{{ item.question }}</h3>
+        <p><strong>Your answer:</strong> {{ item.answer }}</p>
+        <p><strong>Score:</strong> {{ item.score }}/10</p>
+        <p><strong>Matched keywords:</strong> {{ item.matched_keywords | join(', ') }}</p>
+        <p><strong>Missing keywords:</strong> {{ item.missing_keywords | join(', ') }}</p>
+        <p><strong>Feedback:</strong> {{ item.suggestion }}</p>
+        <p><strong>Sample answer:</strong> {{ item.sample_answer }}</p>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script>
+    function speakText(text) {
+      if (!window.speechSynthesis) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeaking() {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakSummary() {
+      const text = `
+        Your total score is {{ total_score }} out of {{ max_score }}.
+        Your average score is {{ average_score }} out of 10.
+        Your strongest area is {{ strongest_area }}.
+        Your weakest area is {{ weakest_area }}.
+      `;
+      speakText(text);
+    }
+
+    function speakRoadmap() {
+      const weakestArea = document.getElementById("weakestArea").innerText;
+
+      const focusTopics = Array.from(
+        document.querySelectorAll("#focusTopics li")
+      ).map(li => li.innerText).join(". ");
+
+      const roadmapTips = Array.from(
+        document.querySelectorAll("#roadmapTips li")
+      ).map(li => li.innerText).join(". ");
+
+      const text = `
+        Your main focus area is ${weakestArea}.
+        Topics to practice are: ${focusTopics}.
+        Preparation tips are: ${roadmapTips}.
+      `;
+
+      speakText(text);
+    }
+
+    window.onload = function() {
+      setTimeout(speakSummary, 600);
+    };
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <strong>Admin Dashboard</strong>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Platform Overview</h1>
+      <div class="admin-stats">
+        <div class="admin-box">
+          <h3>Total Users</h3>
+          <p>{{ stats.total_users }}</p>
+        </div>
+        <div class="admin-box">
+          <h3>Total Resumes</h3>
+          <p>{{ stats.total_resumes }}</p>
+        </div>
+        <div class="admin-box">
+          <h3>Total Interviews</h3>
+          <p>{{ stats.total_interviews }}</p>
+        </div>
+        <div class="admin-box">
+          <h3>Average Score</h3>
+          <p>{{ stats.average_score }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Interviews</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Interview Type</th>
+              <th>Total Score</th>
+              <th>Average</th>
+              <th>Strongest Area</th>
+              <th>Weakest Area</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in recent_interviews %}
+            <tr>
+              <td>{{ row['name'] }}</td>
+              <td>{{ row['interview_type'] }}</td>
+              <td>{{ row['total_score'] }}</td>
+              <td>{{ row['average_score'] }}</td>
+              <td>{{ row['strongest_area'] }}</td>
+              <td>{{ row['weakest_area'] }}</td>
+              <td>{{ row['created_at'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
+

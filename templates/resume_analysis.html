@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <strong>{{ user_name }}</strong>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Resume Analysis</h1>
+      <p><strong>Suggested Role:</strong> {{ suggested_role }}</p>
+
+      <h3>Detected Skills</h3>
+      <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Detected Projects</h3>
+      <ul>
+        {% for project in projects %}
+        <li>{{ project }}</li>
+        {% endfor %}
+      </ul>
+
+      <form method="post" class="selector">
+        <label>Select Role</label>
+        <select name="selected_role">
+          <option value="Python Developer">Python Developer</option>
+          <option value="Web Developer">Web Developer</option>
+          <option value="Data Analyst">Data Analyst</option>
+          <option value="Java Developer">Java Developer</option>
+        </select>
+        <button type="submit">Use This Role</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>

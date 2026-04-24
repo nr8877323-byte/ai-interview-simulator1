@@ -1,0 +1,21 @@
+{
+  "name": "AI Interview Simulator",
+  "short_name": "InterviewAI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0d6d77",
+  "description": "Resume-based AI interview preparation app with voice, follow-up questions, and performance feedback.",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

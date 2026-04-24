@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#0d6d77">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  <main class="page">
+    <header class="top-nav card">
+      <strong>{{ user_name }}</strong>
+      <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Interview History</h1>
+    </section>
+
+    <section class="results-list">
+      {% for record in records %}
+      <article class="card">
+        <p><strong>Type:</strong> {{ record['interview_type'] }}</p>
+        <p><strong>Total Score:</strong> {{ record['total_score'] }}</p>
+        <p><strong>Average:</strong> {{ record['average_score'] }}</p>
+        <p><strong>Strongest:</strong> {{ record['strongest_area'] }}</p>
+        <p><strong>Weakest:</strong> {{ record['weakest_area'] }}</p>
+        <p><strong>Date:</strong> {{ record['created_at'] }}</p>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(error => console.log("Service Worker registration failed:", error));
+    }
+  </script>
+</body>
+</html>
